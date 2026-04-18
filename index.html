@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The App of the Eternal Shield</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>The App of the Eternal Shield</h1>
+            <p class="subtitle">Tavern Control Panel</p>
+        </header>
+
+        <nav class="tab-navigation">
+            <button class="tab-btn active" data-tab="home">Home</button>
+            <button class="tab-btn" data-tab="party">Party</button>
+            <button class="tab-btn" data-tab="inventory">Inventory</button>
+            <button class="tab-btn" data-tab="combat">Combat</button>
+            <button class="tab-btn" data-tab="spells">Spells</button>
+            <button class="tab-btn" data-tab="lore">Lore & Story</button>
+            <button class="tab-btn" data-tab="keep">Keep</button>
+            <button class="tab-btn" data-tab="maps">Maps</button>
+        </nav>
+
+        <main class="tab-content">
+            <!-- Home Dashboard Tab -->
+            <section id="home-tab" class="tab-panel active">
+                <div class="dashboard-layout">
+                    <!-- Left Column -->
+                    <div class="dashboard-left">
+                        <!-- Party Summary -->
+                        <div class="dashboard-section">
+                            <div class="dashboard-section-header">
+                                <h3>Adventuring Party</h3>
+                                <a href="#" class="dashboard-link" data-nav="party">View All →</a>
+                            </div>
+                            <div id="dashboard-party" class="dashboard-party-compact"></div>
+                        </div>
+
+                        <!-- Quick Stats -->
+                        <div class="dashboard-section">
+                            <div class="dashboard-section-header">
+                                <h3>Quick Stats</h3>
+                            </div>
+                            <div id="dashboard-stats" class="dashboard-stats"></div>
+                        </div>
+
+                        <!-- Recent Sessions -->
+                        <div class="dashboard-section">
+                            <div class="dashboard-section-header">
+                                <h3>Recent Sessions</h3>
+                                <a href="#" class="dashboard-link" data-nav="lore">View All →</a>
+                            </div>
+                            <div id="dashboard-sessions" class="dashboard-sessions-compact"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="dashboard-right">
+                        <!-- World Map -->
+                        <div class="dashboard-section">
+                            <div class="dashboard-section-header">
+                                <h3>World Map</h3>
+                                <a href="#" class="dashboard-link" data-nav="maps">View All Maps →</a>
+                            </div>
+                            <div class="dashboard-map-container">
+                                <img src="1. The Known - 2022.jpeg" alt="The Known - 2022" class="dashboard-map-image">
+                            </div>
+                        </div>
+
+                        <!-- Active Quests -->
+                        <div class="dashboard-section">
+                            <div class="dashboard-section-header">
+                                <h3>Active Quests</h3>
+                                <a href="#" class="dashboard-link" data-nav="lore">View All →</a>
+                            </div>
+                            <div id="dashboard-quests" class="dashboard-quests-compact"></div>
+                        </div>
+
+                        <!-- Party Wealth -->
+                        <div class="dashboard-section">
+                            <div class="dashboard-section-header">
+                                <h3>Party Wealth</h3>
+                                <a href="#" class="dashboard-link" data-nav="inventory">Manage →</a>
+                            </div>
+                            <div id="dashboard-wealth" class="dashboard-wealth-compact"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Party Tab -->
+            <section id="party-tab" class="tab-panel">
+                <div class="party-header">
+                    <h2>Adventuring Party</h2>
+                    <div class="presence-counter">
+                        <span id="presence-count">0 of 6 adventurers present</span>
+                    </div>
+                </div>
+                <div id="party-cards" class="party-grid"></div>
+            </section>
+
+            <!-- Inventory Tab -->
+            <section id="inventory-tab" class="tab-panel">
+                <h2>Inventory & Loot</h2>
+                
+                <div class="inventory-section">
+                    <h3>Party Wealth</h3>
+                    <div class="wealth-display">
+                        <div class="currency-item">
+                            <span class="currency-label">Gold:</span>
+                            <span id="gold-amount" class="currency-value">0</span>
+                            <input type="number" id="gold-input" placeholder="Amount" class="currency-input">
+                            <button class="btn-small" data-currency="gold" data-action="add">+</button>
+                            <button class="btn-small" data-currency="gold" data-action="remove">-</button>
+                        </div>
+                        <div class="currency-item">
+                            <span class="currency-label">Silver:</span>
+                            <span id="silver-amount" class="currency-value">0</span>
+                            <input type="number" id="silver-input" placeholder="Amount" class="currency-input">
+                            <button class="btn-small" data-currency="silver" data-action="add">+</button>
+                            <button class="btn-small" data-currency="silver" data-action="remove">-</button>
+                        </div>
+                        <div class="currency-item">
+                            <span class="currency-label">Copper:</span>
+                            <span id="copper-amount" class="currency-value">0</span>
+                            <input type="number" id="copper-input" placeholder="Amount" class="currency-input">
+                            <button class="btn-small" data-currency="copper" data-action="add">+</button>
+                            <button class="btn-small" data-currency="copper" data-action="remove">-</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="inventory-section">
+                    <h3>Shared Loot Log</h3>
+                    <form id="loot-log-form" class="loot-form">
+                        <input type="text" id="loot-session" placeholder="Session name or date" required>
+                        <textarea id="loot-description" placeholder="Description (e.g., Found: 150 gp, 2x Potion of Healing)" required></textarea>
+                        <button type="submit" class="btn-primary">Add Loot Entry</button>
+                    </form>
+                    <div id="loot-log-list" class="loot-log"></div>
+                </div>
+
+                <div class="inventory-section">
+                    <h3>Per Character Inventory</h3>
+                    <div class="inventory-filters">
+                        <select id="char-filter" class="filter-select">
+                            <option value="">All Characters</option>
+                        </select>
+                        <select id="category-filter" class="filter-select">
+                            <option value="">All Categories</option>
+                            <option value="weapon">Weapon</option>
+                            <option value="armor">Armor</option>
+                            <option value="potion">Potion</option>
+                            <option value="scroll">Scroll</option>
+                            <option value="miscellaneous">Miscellaneous</option>
+                        </select>
+                    </div>
+                    <div id="character-inventories" class="character-inventories"></div>
+                </div>
+            </section>
+
+            <!-- Combat Tab -->
+            <section id="combat-tab" class="tab-panel">
+                <h2>Combat Tracker</h2>
+                
+                <div class="combat-layout">
+                    <div class="combat-left">
+                        <div class="combat-section">
+                            <div class="combat-header-controls">
+                                <h3>Initiative Order</h3>
+                                <div class="round-counter">
+                                    <span class="round-label">Round</span>
+                                    <span id="round-number" class="round-number">1</span>
+                                </div>
+                            </div>
+                            <div class="turn-controls">
+                                <button id="previous-turn-btn" class="btn-small">← Previous</button>
+                                <div class="current-turn-display" id="current-turn-display">No active turn</div>
+                                <button id="next-turn-btn" class="btn-small">Next →</button>
+                            </div>
+                            <div id="initiative-list" class="initiative-list"></div>
+                            <button id="add-enemy-btn" class="btn-primary">Add Enemy</button>
+                        </div>
+
+                        <div class="combat-section">
+                            <h3>Most Injured Allies</h3>
+                            <div id="injured-allies" class="injured-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="combat-right">
+                        <div class="combat-section">
+                            <h3>Battlefield Positions</h3>
+                            <div class="battlefield-zones">
+                                <div class="zone" data-zone="frontline">
+                                    <h4>Frontline</h4>
+                                    <div class="zone-content" id="zone-frontline"></div>
+                                </div>
+                                <div class="zone" data-zone="mid">
+                                    <h4>Mid</h4>
+                                    <div class="zone-content" id="zone-mid"></div>
+                                </div>
+                                <div class="zone" data-zone="backline">
+                                    <h4>Backline</h4>
+                                    <div class="zone-content" id="zone-backline"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Spells Tab -->
+            <section id="spells-tab" class="tab-panel">
+                <h2>Spellbook - Samri (Circle of the Moon Druid)</h2>
+
+                <!-- Transformed-form banner (hidden when not wild-shaped) -->
+                <div id="wildshape-active-banner" class="wildshape-banner" hidden></div>
+
+                <div class="spells-layout">
+                    <div class="spells-left">
+                        <div class="spells-section">
+                            <h3>Spell Slots</h3>
+                            <div id="spell-slots" class="spell-slots-container"></div>
+                        </div>
+
+                        <div class="spells-section">
+                            <h3>Class Resources</h3>
+                            <div class="resource-tracker">
+                                <div class="resource-item">
+                                    <span>Wild Shape Uses:</span>
+                                    <span id="wildshape-current">0</span> / <span id="wildshape-max">2</span>
+                                    <button class="btn-small" data-resource="wildshape" data-action="spend">Spend</button>
+                                    <button class="btn-small" data-resource="wildshape" data-action="restore">Restore</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="spells-section">
+                            <h3>Rest</h3>
+                            <div class="rest-buttons">
+                                <button id="short-rest-btn" class="btn-primary">Short Rest</button>
+                                <button id="long-rest-btn" class="btn-primary">Long Rest</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="spells-right">
+                        <div class="spells-section">
+                            <h3>Prepared Spells</h3>
+                            <input type="text" id="spell-search" placeholder="Search spells by name or tag (e.g., 'heal', 'buff')" class="spell-search">
+                            <div id="prepared-spells" class="spells-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wild Shape Roster (Moon Druid) -->
+                <div class="spells-section wildshape-roster-section">
+                    <div class="wildshape-header">
+                        <h3>Wild Shape — Beast Forms</h3>
+                        <div class="wildshape-legend">
+                            <span>Moon Druid: bonus-action swap, spend a spell slot while shifted to regain <strong>1d8/slot</strong> HP in beast form.</span>
+                        </div>
+                    </div>
+                    <div class="wildshape-filters">
+                        <button class="cr-filter-btn active" data-cr-filter="all">All</button>
+                        <button class="cr-filter-btn" data-cr-filter="0">CR 0</button>
+                        <button class="cr-filter-btn" data-cr-filter="1/4">CR ¼</button>
+                        <button class="cr-filter-btn" data-cr-filter="1/2">CR ½</button>
+                        <button class="cr-filter-btn" data-cr-filter="1">CR 1</button>
+                        <button class="cr-filter-btn" data-cr-filter="2">CR 2</button>
+                    </div>
+                    <div id="wildshape-roster" class="wildshape-roster"></div>
+                </div>
+            </section>
+
+            <!-- Lore & Story Tab -->
+            <section id="lore-tab" class="tab-panel">
+                <h2>Lore & Story</h2>
+                
+                <div class="lore-layout">
+                    <div class="lore-left">
+                        <!-- Sessions -->
+                        <div class="lore-section">
+                            <div class="lore-section-header">
+                                <h3>Session Log</h3>
+                                <button class="btn-small" data-action="add-session">+ Add Session</button>
+                            </div>
+                            <div id="sessions-list" class="sessions-list"></div>
+                        </div>
+
+                        <!-- Timeline -->
+                        <div class="lore-section">
+                            <div class="lore-section-header">
+                                <h3>Key Events Timeline</h3>
+                                <button class="btn-small" data-action="add-timeline-event">+ Add Event</button>
+                            </div>
+                            <div id="timeline-list" class="timeline-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="lore-right">
+                        <!-- NPCs -->
+                        <div class="lore-section">
+                            <div class="lore-section-header">
+                                <h3>Important NPCs</h3>
+                                <button class="btn-small" data-action="add-npc">+ Add NPC</button>
+                            </div>
+                            <div id="npcs-list" class="npcs-list"></div>
+                        </div>
+
+                        <!-- Locations -->
+                        <div class="lore-section">
+                            <div class="lore-section-header">
+                                <h3>Locations Discovered</h3>
+                                <button class="btn-small" data-action="add-location">+ Add Location</button>
+                            </div>
+                            <div id="locations-list" class="locations-list"></div>
+                        </div>
+
+                        <!-- Quests -->
+                        <div class="lore-section">
+                            <div class="lore-section-header">
+                                <h3>Plot Threads & Quests</h3>
+                                <button class="btn-small" data-action="add-quest">+ Add Quest</button>
+                            </div>
+                            <div id="quests-list" class="quests-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Keep Tab -->
+            <section id="keep-tab" class="tab-panel">
+                <h2>The Eternal Shield Keep</h2>
+                
+                <div class="keep-layout">
+                    <div class="keep-left">
+                        <div class="keep-image-section">
+                            <img src="our_keep_image.png" alt="The Eternal Shield Keep" class="keep-main-image">
+                            <a href="BOTES Keep.pdf" target="_blank" class="btn-primary" style="margin-top: 15px; display: inline-block;">
+                                View Keep Details PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="keep-right">
+                        <!-- Rooms -->
+                        <div class="lore-section">
+                            <div class="lore-section-header">
+                                <h3>Rooms & Areas</h3>
+                                <button class="btn-small" data-action="add-room">+ Add Room</button>
+                            </div>
+                            <div id="rooms-list" class="rooms-list"></div>
+                        </div>
+
+                        <!-- Features -->
+                        <div class="lore-section">
+                            <div class="lore-section-header">
+                                <h3>Features & Components</h3>
+                                <button class="btn-small" data-action="add-feature">+ Add Feature</button>
+                            </div>
+                            <div id="features-list" class="features-list"></div>
+                        </div>
+
+                        <!-- Stored Items -->
+                        <div class="lore-section">
+                            <div class="lore-section-header">
+                                <h3>Stored Items</h3>
+                                <button class="btn-small" data-action="add-stored-item">+ Add Item</button>
+                            </div>
+                            <div id="stored-items-list" class="stored-items-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Maps Tab -->
+            <section id="maps-tab" class="tab-panel">
+                <h2>World Maps</h2>
+                <div class="maps-container">
+                    <div class="map-item">
+                        <h3>The Known - 2022</h3>
+                        <img src="1. The Known - 2022.jpeg" alt="The Known - 2022" class="map-image">
+                    </div>
+                    <div class="map-item">
+                        <h3>The Known - Original</h3>
+                        <img src="2. The Known - Original.jpg" alt="The Known - Original" class="map-image">
+                    </div>
+                    <div class="map-item">
+                        <h3>The Eternal Shield Keep</h3>
+                        <img src="our_keep_image.png" alt="The Eternal Shield Keep" class="map-image">
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for adding items -->
+    <div id="add-item-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3>Add Item</h3>
+            <form id="add-item-form">
+                <input type="text" id="item-name" placeholder="Item name" required>
+                <select id="item-category" required>
+                    <option value="">Select category</option>
+                    <option value="weapon">Weapon</option>
+                    <option value="armor">Armor</option>
+                    <option value="potion">Potion</option>
+                    <option value="scroll">Scroll</option>
+                    <option value="miscellaneous">Miscellaneous</option>
+                </select>
+                <textarea id="item-description" placeholder="Description (optional)"></textarea>
+                <select id="item-character" required>
+                    <option value="">Select character</option>
+                </select>
+                <button type="submit" class="btn-primary">Add Item</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for adding enemies -->
+    <div id="add-enemy-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3>Add Enemy</h3>
+            <form id="add-enemy-form">
+                <input type="text" id="enemy-name" placeholder="Enemy name" required>
+                <input type="number" id="enemy-hp" placeholder="Max HP" required min="1">
+                <input type="number" id="enemy-ac" placeholder="AC" required min="1">
+                <input type="number" id="enemy-initiative" placeholder="Initiative" required>
+                <button type="submit" class="btn-primary">Add Enemy</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for adding sessions -->
+    <div id="add-session-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3>Add Session</h3>
+            <form id="add-session-form">
+                <input type="text" id="session-title" placeholder="Session title" required>
+                <input type="date" id="session-date" required>
+                <textarea id="session-summary" placeholder="Summary" required></textarea>
+                <textarea id="session-key-events" placeholder="Key events (one per line)"></textarea>
+                <textarea id="session-notes" placeholder="Additional notes"></textarea>
+                <button type="submit" class="btn-primary">Add Session</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for adding NPCs -->
+    <div id="add-npc-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3>Add NPC</h3>
+            <form id="add-npc-form">
+                <input type="text" id="npc-name" placeholder="NPC name" required>
+                <input type="text" id="npc-role" placeholder="Role/Title">
+                <input type="text" id="npc-location" placeholder="Location">
+                <textarea id="npc-description" placeholder="Description"></textarea>
+                <textarea id="npc-notes" placeholder="Notes about relationship, personality, etc."></textarea>
+                <button type="submit" class="btn-primary">Add NPC</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for adding locations -->
+    <div id="add-location-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3>Add Location</h3>
+            <form id="add-location-form">
+                <input type="text" id="location-name" placeholder="Location name" required>
+                <input type="text" id="location-type" placeholder="Type (City, Dungeon, Forest, etc.)">
+                <textarea id="location-description" placeholder="Description" required></textarea>
+                <textarea id="location-features" placeholder="Notable features"></textarea>
+                <button type="submit" class="btn-primary">Add Location</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for adding quests -->
+    <div id="add-quest-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3>Add Quest</h3>
+            <form id="add-quest-form">
+                <input type="text" id="quest-title" placeholder="Quest title" required>
+                <select id="quest-status">
+                    <option value="active">Active</option>
+                    <option value="completed">Completed</option>
+                    <option value="on-hold">On Hold</option>
+                </select>
+                <textarea id="quest-description" placeholder="Description" required></textarea>
+                <textarea id="quest-objectives" placeholder="Objectives (one per line)"></textarea>
+                <button type="submit" class="btn-primary">Add Quest</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for adding timeline events -->
+    <div id="add-timeline-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3>Add Timeline Event</h3>
+            <form id="add-timeline-form">
+                <input type="text" id="timeline-title" placeholder="Event title" required>
+                <input type="date" id="timeline-date" required>
+                <textarea id="timeline-description" placeholder="Description" required></textarea>
+                <button type="submit" class="btn-primary">Add Event</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for adding rooms -->
+    <div id="add-room-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3>Add Room</h3>
+            <form id="add-room-form">
+                <input type="text" id="room-name" placeholder="Room name" required>
+                <input type="text" id="room-type" placeholder="Type (e.g., Bedroom, Storage, Workshop)">
+                <textarea id="room-description" placeholder="Description" required></textarea>
+                <textarea id="room-contents" placeholder="Contents/Features"></textarea>
+                <button type="submit" class="btn-primary">Add Room</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for adding features -->
+    <div id="add-feature-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3>Add Feature</h3>
+            <form id="add-feature-form">
+                <input type="text" id="feature-name" placeholder="Feature name" required>
+                <input type="text" id="feature-location" placeholder="Location/Room">
+                <textarea id="feature-description" placeholder="Description" required></textarea>
+                <button type="submit" class="btn-primary">Add Feature</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for adding stored items -->
+    <div id="add-stored-item-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3>Add Stored Item</h3>
+            <form id="add-stored-item-form">
+                <input type="text" id="stored-item-name" placeholder="Item name" required>
+                <input type="text" id="stored-item-location" placeholder="Storage location/Room" required>
+                <textarea id="stored-item-description" placeholder="Description"></textarea>
+                <input type="number" id="stored-item-quantity" placeholder="Quantity" min="1" value="1">
+                <button type="submit" class="btn-primary">Add Item</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ═══════════════ Floating Dice Roller ═══════════════ -->
+    <button id="dice-fab" class="dice-fab" aria-label="Open dice roller" aria-expanded="false" aria-controls="dice-panel">
+        <span class="dice-fab-icon">🎲</span>
+        <span class="dice-fab-total" id="dice-fab-total">Roll</span>
+    </button>
+
+    <aside id="dice-panel" class="dice-panel" aria-hidden="true">
+        <header class="dice-panel-header">
+            <h3>Dice Roller</h3>
+            <button class="dice-panel-close" aria-label="Close dice roller">&times;</button>
+        </header>
+
+        <!-- Live result -->
+        <div id="dice-result" class="dice-result">
+            <div class="dice-result-total">—</div>
+            <div class="dice-result-detail">Tap a die or enter a formula</div>
+        </div>
+
+        <!-- Quick dice -->
+        <div class="dice-section">
+            <div class="dice-section-label">Quick dice</div>
+            <div class="dice-buttons">
+                <button class="dice-btn" data-quick-die="4">d4</button>
+                <button class="dice-btn" data-quick-die="6">d6</button>
+                <button class="dice-btn" data-quick-die="8">d8</button>
+                <button class="dice-btn" data-quick-die="10">d10</button>
+                <button class="dice-btn" data-quick-die="12">d12</button>
+                <button class="dice-btn dice-btn-primary" data-quick-die="20">d20</button>
+                <button class="dice-btn" data-quick-die="100">d100</button>
+            </div>
+        </div>
+
+        <!-- Modifier + adv/dis for next d20 roll -->
+        <div class="dice-section">
+            <div class="dice-section-label">Modifier &amp; advantage</div>
+            <div class="dice-mod-row">
+                <label for="dice-mod">Mod</label>
+                <input type="number" id="dice-mod" value="0" step="1">
+                <button class="dice-toggle" id="dice-adv" data-state="none">Normal</button>
+            </div>
+        </div>
+
+        <!-- Custom formula -->
+        <div class="dice-section">
+            <div class="dice-section-label">Custom formula</div>
+            <form id="dice-formula-form" class="dice-formula-row">
+                <input type="text" id="dice-formula" placeholder="e.g. 2d6+3, 1d20+10 adv" autocomplete="off">
+                <button type="submit" class="btn-primary">Roll</button>
+            </form>
+        </div>
+
+        <!-- Samri presets -->
+        <div class="dice-section">
+            <div class="dice-section-label">Samri presets</div>
+            <div id="dice-presets" class="dice-presets"></div>
+        </div>
+
+        <!-- History -->
+        <div class="dice-section">
+            <div class="dice-section-label dice-history-label">
+                <span>Recent rolls</span>
+                <button class="dice-history-clear" id="dice-clear-history">Clear</button>
+            </div>
+            <ul id="dice-history" class="dice-history"></ul>
+        </div>
+    </aside>
+
+    <div id="dice-backdrop" class="dice-backdrop" aria-hidden="true"></div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
+
